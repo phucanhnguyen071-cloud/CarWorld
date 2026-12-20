@@ -1,0 +1,259 @@
+/* =================================================================
+   FILE: garage.css
+   CSS RIÊNG cho trang Garage (garage.html): xe đã lưu + đặt lịch hẹn.
+   Menu, footer, tiêu đề trang, nút bấm nằm trong theme.css.
+   ================================================================= */
+
+
+/* ===== Khung chứa toàn bộ nội dung Garage ===== */
+.garage-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+
+/* ===== Thẻ trắng có viền xanh phía trên (dùng cho mọi khối) ===== */
+.box-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.box-card h5 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+
+/* ===== Bảng xe đã lưu ===== */
+.table {
+    border-radius: 14px;
+    overflow: hidden;
+    --bs-table-striped-bg: #f6f8fd;
+}
+
+/* Hàng tiêu đề: nền xanh dương, chữ trắng */
+.table .table-primary {
+    --bs-table-bg: var(--blue);
+    --bs-table-color: white;
+    --bs-table-border-color: var(--blue-dark);
+}
+
+.table td,
+.table th {
+    padding: 14px 12px;
+}
+
+/* Cột tick chọn và cột nút Xóa chỉ rộng vừa đủ */
+.table th:first-child {
+    width: 56px;
+}
+
+.table th:last-child {
+    width: 80px;
+}
+
+/* Ảnh xe: kích thước đều nhau, bo góc */
+.table img {
+    width: 120px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Tổng giá trị xe đã chọn */
+.garage-total {
+    color: var(--blue);
+}
+
+
+/* ===== Ô tick chọn, ô nhập, ô chọn: màu xanh của web ===== */
+.form-check-input:checked {
+    background-color: var(--blue);
+    border-color: var(--blue);
+}
+
+.box-card .form-control:focus,
+.box-card .form-select:focus,
+.form-check-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(30, 79, 216, 0.12);
+}
+
+/* Dấu * đỏ báo ô bắt buộc */
+.required {
+    color: red;
+}
+
+
+/* ===== Danh sách xe được chọn trong form đặt lịch (các "viên thuốc" xanh) ===== */
+.chosen-car {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 6px 6px 0;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--blue);
+    background-color: var(--blue-soft);
+    border: 1px solid #cdd9fb;
+    border-radius: 20px;
+}
+
+
+/* ===== Khung thông tin showroom ===== */
+.showroom-info {
+    padding: 10px 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.showroom-info i {
+    color: var(--blue);
+    margin-right: 6px;
+}
+
+
+/* ===== Thông báo thành công (alert-primary) đổi sang xanh của web ===== */
+.alert-primary {
+    --bs-alert-bg: var(--blue-soft);
+    --bs-alert-color: var(--blue-dark);
+    --bs-alert-border-color: #cdd9fb;
+}
+
+
+/* ===== Khối trống (Garage trống, chưa có lịch hẹn, chưa đăng nhập) ===== */
+.empty-box {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--muted);
+}
+
+.empty-box i {
+    display: block;
+    font-size: 44px;
+    line-height: 1.2;
+    color: var(--blue);
+}
+
+.box-card.empty-box {
+    padding: 50px 20px;
+}
+
+
+/* ===== Danh sách lịch hẹn ===== */
+.appointment-item {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+}
+
+.appt-when {
+    font-weight: bold;
+}
+
+.appt-when i {
+    color: var(--blue);
+    margin-right: 4px;
+}
+
+/* Nhãn "Sắp tới" / "Đã qua" */
+.appt-status {
+    flex-shrink: 0;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--blue);
+    background-color: var(--blue-soft);
+    border-radius: 12px;
+}
+
+.appt-purpose {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+.appt-cars {
+    margin: 8px 0;
+    padding-left: 20px;
+    font-weight: bold;
+}
+
+.appt-note,
+.appt-contact {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Lịch đang được chỉnh sửa: nền xanh nhạt + viền sáng */
+.appointment-item.editing {
+    background-color: var(--blue-soft);
+    box-shadow: 0 0 0 2px rgba(30, 79, 216, 0.25);
+}
+
+/* Nút "Hủy chỉnh sửa": viền xanh cùng tông web */
+.btn-outline-secondary {
+    --bs-btn-color: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue-soft);
+    --bs-btn-hover-color: var(--blue);
+    --bs-btn-hover-border-color: var(--blue);
+    --bs-btn-active-bg: var(--blue-soft);
+    --bs-btn-active-color: var(--blue);
+    --bs-btn-active-border-color: var(--blue);
+}
+
+/* Lịch đã qua: màu xám */
+.appointment-item.past {
+    background-color: var(--surface-2);
+    border-left-color: #b0b7c3;
+}
+
+.appointment-item.past .appt-status {
+    color: var(--muted);
+    background-color: var(--surface-2);
+}
+
+
+/* ===== Điện thoại ===== */
+@media (max-width: 768px) {
+    .garage-container {
+        padding: 0 12px;
+    }
+
+    .box-card {
+        padding: 18px;
+    }
+
+    .table img {
+        width: 80px;
+    }
+}
+
+/* Điện thoại nhỏ: ẩn cột hình ảnh để bảng không bị tràn ngang */
+@media (max-width: 576px) {
+    .table th:nth-child(2),
+    .table td:nth-child(2) {
+        display: none;
+    }
+
+    .table td,
+    .table th {
+        padding: 10px 6px;
+    }
+}

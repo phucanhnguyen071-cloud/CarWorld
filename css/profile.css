@@ -1,0 +1,117 @@
+/* =================================================================
+   FILE: profile.css
+   CSS RIÊNG cho trang Profile (profile.html).
+   Thẻ trắng .box-card, ô nhập, .empty-box dùng lại từ garage.css
+   (profile.html nạp garage.css trước, rồi mới nạp file này).
+   Menu, footer, nút bấm nằm trong theme.css.
+   ================================================================= */
+
+/* ===== Khung chứa nội dung ===== */
+.profile-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ===== Vòng tròn chữ cái đầu của tên ===== */
+.avatar {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: var(--blue-soft);
+    color: var(--blue);
+    border: 3px solid var(--blue);
+    font-size: 42px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.gender-badge {
+    background-color: var(--blue-soft);
+    color: var(--blue);
+    border: 1px solid var(--border);
+    font-weight: 600;
+}
+
+/* ===== Hai ô thống kê: số xe đã lưu, số lịch sắp tới ===== */
+.stats {
+    display: flex;
+    margin: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stats div {
+    flex: 1;
+    padding: 14px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.stats div + div {
+    border-left: 1px solid var(--border);
+}
+
+.stats b {
+    font-size: 26px;
+    color: var(--blue);
+}
+
+.stats span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ===== Danh sách xe đã lưu (cột trái) ===== */
+.mini-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mini-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.mini-list li:last-child {
+    border-bottom: none;
+}
+
+.mini-list .price {
+    color: var(--blue);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ===== Dòng thông báo thành công / lỗi dưới form ===== */
+.message {
+    margin: 16px 0 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.message.ok {
+    background-color: #e8f7ee;
+    color: #146c43;
+}
+
+.message.error {
+    background-color: #fdecec;
+    color: #b42318;
+}
+
+/* Ô tên đăng nhập chỉ đọc: nền xám nhạt */
+.form-control[readonly] {
+    background-color: var(--surface-2);
+}

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<!-- lang="vi": báo cho trình duyệt biết trang này viết bằng tiếng Việt -->
+<html lang="vi">
+
+<head>
+    <!-- UTF-8: để hiển thị đúng chữ tiếng Việt có dấu -->
+    <meta charset="UTF-8">
+    <!-- viewport: giúp trang tự co giãn vừa màn hình điện thoại -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Chữ hiện trên tab trình duyệt -->
+    <title>CarWorld Login</title>
+
+    <!-- Thư viện Bootstrap: cung cấp sẵn các class như navbar, form-control, btn, mb-3... -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <!-- Thư viện Bootstrap Icons: dùng icon bằng cách viết <i class="bi bi-tên-icon"></i> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* ==========================================================
+           PHẦN 1: CÀI ĐẶT CHUNG CHO CẢ TRANG
+           ========================================================== */
+
+        /* body = toàn bộ trang web */
+        body {
+            /* Nền xám rất nhạt, gần như trắng -> thẻ login màu trắng sẽ nổi lên */
+            background-color: #f4f6f9;
+            /* Font chữ có sẵn trên mọi máy, không cần tải thêm */
+            font-family: Arial, Helvetica, sans-serif;
+            /* Màu chữ mặc định: xám đen, dịu mắt hơn màu đen tuyền */
+            color: #333;
+        }
+
+
+        /* ==========================================================
+           PHẦN 2: THANH MENU (NAVBAR)
+           ========================================================== */
+
+        /* Thanh menu nằm trên cùng */
+        .navbar {
+            background-color: white;
+            /* nền trắng */
+            border-bottom: 1px solid #dde3ec;
+            /* đường kẻ mỏng phân cách với nội dung */
+            padding: 12px 30px;
+            /* trên-dưới 12px, trái-phải 30px */
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            /* bóng rất nhẹ bên dưới */
+        }
+
+        /* Logo chữ CARWORLD */
+        .navbar-brand {
+            font-weight: bold;
+            color: #1e4fd8;
+            /* xanh dương - màu chính của web */
+            letter-spacing: 1px;
+            /* giãn chữ ra một chút cho giống logo */
+        }
+
+        /* Giữ màu xanh khi rê chuột vào logo (Bootstrap mặc định sẽ đổi màu) */
+        .navbar-brand:hover {
+            color: #1e4fd8;
+        }
+
+        /* Icon chiếc xe nằm trước chữ CARWORLD */
+        .navbar-brand i {
+            margin-right: 6px;
+        }
+
+        /* Các link trong menu: Home, Models, About... */
+        .navbar .nav-link {
+            color: #555;
+            /* màu xám */
+            margin: 0 4px;
+            /* cách nhau một chút */
+            border-radius: 6px;
+            /* bo góc để khi có nền thì nhìn mềm hơn */
+            transition: 0.2s;
+            /* đổi màu từ từ trong 0.2 giây thay vì đổi ngay */
+        }
+
+        /* Rê chuột vào link: chữ xanh + nền xanh rất nhạt */
+        .navbar .nav-link:hover {
+            color: #1e4fd8;
+            background-color: #eef3ff;
+        }
+
+        /* Link của trang đang mở (ở đây là Login) */
+        .navbar .nav-link.active {
+            color: #1e4fd8;
+            font-weight: bold;
+            background-color: #eef3ff;
+        }
+
+        /* Icon nằm trong mỗi link menu, cách chữ 4px */
+        .navbar .nav-link i {
+            margin-right: 4px;
+        }
+
+        /* Ô nhập tìm kiếm trên menu */
+        .search-input {
+            border-radius: 20px;
+            /* bo tròn 2 đầu */
+            padding-left: 15px;
+        }
+
+        /* Nút kính lúp bên cạnh ô tìm kiếm */
+        .search-btn {
+            border-radius: 20px;
+        }
+
+
+        /* ==========================================================
+           PHẦN 3: KHUNG CHỨA FORM LOGIN
+           ========================================================== */
+
+        /* Khung bao bên ngoài, dùng flex để đưa form vào chính giữa */
+        .login-wrapper {
+            display: flex;
+            justify-content: center;
+            /* căn giữa theo chiều ngang */
+            align-items: center;
+            /* căn giữa theo chiều dọc */
+            min-height: 80vh;
+            /* cao tối thiểu 80% chiều cao màn hình */
+            padding: 40px 15px;
+            /* chừa khoảng trống để trên điện thoại không dính sát mép */
+        }
+
+        /* Thẻ trắng chứa form đăng nhập */
+        #login {
+            background-color: white;
+            width: 100%;
+            /* chiếm hết chiều ngang... */
+            max-width: 420px;
+            /* ...nhưng không rộng quá 420px */
+            padding: 35px 30px;
+            border-radius: 12px;
+            /* bo góc */
+            border-top: 4px solid #1e4fd8;
+            /* viền xanh dày ở cạnh trên */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            /* bóng mờ xung quanh */
+        }
+
+        /* Icon người dùng to ở đầu thẻ */
+        .login-icon {
+            text-align: center;
+            font-size: 50px;
+            /* icon là font chữ nên chỉnh to bằng font-size */
+            color: #1e4fd8;
+            line-height: 1;
+            /* bỏ khoảng trống thừa trên dưới icon */
+            margin-bottom: 10px;
+        }
+
+        /* Tiêu đề "WELCOME BACK!" */
+        #login h2 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 26px;
+            color: #1e4fd8;
+        }
+
+        /* Dòng chữ nhỏ màu xám dưới tiêu đề */
+        #login .sub-title {
+            text-align: center;
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        /* Chữ Username, Password phía trên ô nhập */
+        label {
+            font-weight: bold;
+        }
+
+        /* Dấu * màu đỏ báo là ô bắt buộc phải nhập */
+        .required {
+            color: red;
+        }
+
+        /* Ô nhập chữ: cao hơn mặc định một chút cho dễ bấm */
+        #login .form-control {
+            padding: 10px 12px;
+        }
+
+        /* Khi bấm vào ô nhập: viền đổi sang xanh,
+           box-shadow: none để bỏ cái viền sáng mặc định của Bootstrap */
+        .form-control:focus {
+            border-color: #1e4fd8;
+            box-shadow: none;
+        }
+
+        /* Ô nhỏ chứa icon nằm bên trái ô nhập (icon người, icon ổ khóa) */
+        .input-group-text {
+            background-color: #f7f9fc;
+            color: #1e4fd8;
+        }
+
+        /* Nút con mắt bên phải ô mật khẩu */
+        .btn-eye {
+            border: 1px solid #dee2e6;
+            /* viền giống viền ô nhập */
+            color: #888;
+            background-color: white;
+        }
+
+        .btn-eye:hover {
+            color: #1e4fd8;
+        }
+
+        /* Ô tick "Ghi nhớ tôi" khi được chọn -> màu xanh */
+        .form-check-input:checked {
+            background-color: #1e4fd8;
+            border-color: #1e4fd8;
+        }
+
+        /* Link "Quên mật khẩu?" */
+        .forgot {
+            font-size: 14px;
+            color: #1e4fd8;
+            text-decoration: none;
+            /* bỏ gạch chân */
+        }
+
+        /* Rê chuột vào thì hiện lại gạch chân */
+        .forgot:hover {
+            text-decoration: underline;
+        }
+
+        /* Nút LOGIN */
+        .btn-login {
+            width: 100%;
+            /* rộng bằng cả form */
+            background-color: #1e4fd8;
+            color: white;
+            font-weight: bold;
+            padding: 11px;
+            border-radius: 8px;
+            letter-spacing: 1px;
+            transition: 0.2s;
+        }
+
+        /* Rê chuột vào nút: xanh đậm hơn một chút */
+        .btn-login:hover {
+            background-color: #163ba6;
+            color: white;
+        }
+
+        /* Đường kẻ ngang mỏng ngăn cách nút LOGIN và dòng đăng ký */
+        .line {
+            border-top: 1px solid #e5e9f0;
+            margin: 25px 0 15px;
+        }
+
+        /* Dòng "Chưa có tài khoản? REGISTER" */
+        .change-register {
+            text-align: center;
+            color: #666;
+        }
+
+        .change-register a {
+            color: #1e4fd8;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .change-register a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ==========================================================
+           PHẦN 4: CHÂN TRANG (FOOTER)
+           ========================================================== */
+
+        /* Footer dùng grid chia thành 2 cột bằng nhau */
+        .footer {
+            background-color: white;
+            border-top: 1px solid #dde3ec;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* 1fr 1fr = 2 cột, mỗi cột 1 phần bằng nhau */
+            gap: 30px 60px;
+            /* khoảng cách: giữa các hàng 30px, giữa các cột 60px */
+            padding: 45px 11%;
+            /* trái phải 11% để nội dung không sát mép */
+        }
+
+        /* Chữ CARWORLD to trong footer */
+        .footer-box h2 {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Icon xe và chữ CAR màu xanh, chữ WORLD giữ màu đen */
+        .footer-box h2 i,
+        .footer-box h2 span {
+            color: #1e4fd8;
+        }
+
+        /* Tiêu đề mỗi cột: Liên Kết Nhanh, Thông Tin Liên Hệ, Nhận Ưu Đãi */
+        .footer-box h3 {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #1e4fd8;
+            /* gạch chân xanh dưới tiêu đề */
+            display: inline-block;
+            /* để gạch chân chỉ dài bằng chữ */
+        }
+
+        /* Đoạn chữ mô tả trong footer */
+        .footer-box p {
+            color: #666;
+            line-height: 1.6;
+            /* giãn dòng cho dễ đọc */
+        }
+
+        /* Link trong footer: display block để mỗi link nằm 1 dòng riêng */
+        .footer-box a {
+            display: block;
+            color: #666;
+            text-decoration: none;
+            margin: 8px 0;
+            transition: 0.2s;
+        }
+
+        /* Rê chuột vào: chữ xanh và dịch sang phải 4px */
+        .footer-box a:hover {
+            color: #1e4fd8;
+            padding-left: 4px;
+        }
+
+        /* Mũi tên nhỏ trước link footer */
+        .footer-box a i {
+            font-size: 12px;
+            color: #1e4fd8;
+        }
+
+        /* Icon trước địa chỉ, số điện thoại, email */
+        .footer-box p i {
+            color: #1e4fd8;
+            margin-right: 8px;
+        }
+
+        /* Hàng icon mạng xã hội, xếp ngang */
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Mỗi icon mạng xã hội nằm trong 1 ô vuông bo góc */
+        .social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #dde3ec;
+            border-radius: 8px;
+            color: #1e4fd8;
+            font-size: 18px;
+            /* flex để icon nằm chính giữa ô vuông */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        /* Rê chuột vào: ô đổi nền xanh, icon thành trắng */
+        .social a:hover {
+            background-color: #1e4fd8;
+            color: white;
+            padding-left: 0;
+            /* ghi đè hiệu ứng dịch phải ở trên, ô vuông không cần */
+        }
+
+        /* Khung chứa ô nhập email và nút gửi, xếp ngang */
+        .email {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        /* Ô nhập email */
+        .email input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-right: none;
+            /* bỏ viền phải để dính liền với nút */
+            border-radius: 6px 0 0 6px;
+            /* chỉ bo 2 góc bên trái */
+            outline: none;
+            /* bỏ viền đen mặc định khi bấm vào */
+        }
+
+        /* Khi bấm vào ô email: viền xanh */
+        .email input:focus {
+            border-color: #1e4fd8;
+        }
+
+        /* Nút gửi (icon máy bay giấy) */
+        .email button {
+            width: 55px;
+            border: none;
+            background-color: #1e4fd8;
+            color: white;
+            border-radius: 0 6px 6px 0;
+            /* chỉ bo 2 góc bên phải */
+        }
+
+        .email button:hover {
+            background-color: #163ba6;
+        }
+
+        /* Dòng bản quyền ở cuối cùng */
+        .copyright {
+            background-color: #f7f9fc;
+            color: #888;
+            border-top: 1px solid #dde3ec;
+            padding: 15px 11%;
+            display: flex;
+            justify-content: space-between;
+            /* chữ bản quyền bên trái, 2 link bên phải */
+            align-items: center;
+            font-size: 14px;
+        }
+
+        /* Bỏ khoảng trống mặc định dưới thẻ p */
+        .copyright p {
+            margin: 0;
+        }
+
+        .copyright a {
+            color: #888;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .copyright a:hover {
+            color: #1e4fd8;
+        }
+
+
+        /* ==========================================================
+           PHẦN 5: GIAO DIỆN ĐIỆN THOẠI
+           Các dòng trong @media chỉ chạy khi màn hình rộng dưới 768px
+           ========================================================== */
+        @media (max-width: 768px) {
+
+            /* Menu bớt khoảng trống hai bên */
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            /* Ô tìm kiếm cách menu phía trên một chút */
+            .navbar form {
+                margin-top: 10px;
+            }
+
+            /* Thẻ login bớt khoảng trống bên trong */
+            #login {
+                padding: 30px 20px;
+            }
+
+            /* Footer chuyển từ 2 cột thành 1 cột */
+            .footer {
+                grid-template-columns: 1fr;
+                padding: 35px 20px;
+            }
+
+            /* Dòng bản quyền xếp dọc, căn giữa */
+            .copyright {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+                padding: 15px 20px;
+            }
+
+            /* 2 link điều khoản cách đều hai bên */
+            .copyright a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======================= THANH MENU ======================= -->
+    <!-- navbar-expand-lg: màn hình lớn thì menu nằm ngang, màn hình nhỏ thì thu vào nút 3 gạch -->
+    <nav class="navbar navbar-expand-lg">
+
+        <!-- Logo: bấm vào sẽ về trang chủ -->
+        <a class="navbar-brand fs-3" href="home.html">
+            <i class="bi bi-car-front-fill"></i>CARWORLD
+        </a>
+
+        <!-- Nút 3 gạch: chỉ hiện trên điện thoại.
+             data-bs-target="#menu" nghĩa là bấm vào sẽ mở/đóng khối có id="menu" bên dưới -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Khối menu, trên điện thoại sẽ bị ẩn cho đến khi bấm nút 3 gạch -->
+        <div class="collapse navbar-collapse" id="menu">
+
+            <!-- Danh sách link các trang, mỗi link có 1 icon phía trước -->
+            <div class="navbar-nav">
+                <a class="nav-link" href="home.html"><i class="bi bi-house"></i>Home</a>
+                <a class="nav-link" href="models.html"><i class="bi bi-car-front"></i>Models</a>
+                <a class="nav-link" href="about.html"><i class="bi bi-info-circle"></i>About</a>
+                <a class="nav-link" href="garage.html"><i class="bi bi-bookmark-heart"></i>Garage</a>
+                <!-- class "active" đánh dấu đây là trang đang mở -->
+                <a class="nav-link active" href="login.html"><i class="bi bi-box-arrow-in-right"></i>Login</a>
+                <a class="nav-link" href="register.html"><i class="bi bi-person-plus"></i>Register</a>
+                <a class="nav-link" href="profile.html"><i class="bi bi-person-circle"></i>Profile</a>
+            </div>
+
+            <!-- Ô tìm kiếm.
+                 ms-auto (margin-start auto): đẩy khối này sang sát bên phải
+                 d-flex gap-2: xếp ô nhập và nút nằm ngang, cách nhau 1 khoảng nhỏ -->
+            <form class="d-flex ms-auto gap-2">
+                <input class="form-control search-input" type="search" placeholder="Tìm mẫu xe...">
+                <button class="btn btn-outline-primary search-btn" type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
+    </nav>
+
+
+    <!-- ======================= FORM ĐĂNG NHẬP ======================= -->
+    <!-- Khung bao ngoài, dùng để căn form vào giữa màn hình -->
+    <div class="login-wrapper">
+
+        <!-- Thẻ trắng chứa nội dung đăng nhập -->
+        <div id="login">
+
+            <!-- Icon người dùng to ở trên cùng -->
+            <div class="login-icon">
+                <i class="bi bi-person-circle"></i>
+            </div>
+
+            <!-- Tiêu đề và dòng mô tả -->
+            <h2>WELCOME BACK!</h2>
+            <p class="sub-title">Đăng nhập vào tài khoản CarWorld của bạn</p>
+
+            <!-- action="": hiện chưa gửi dữ liệu đi đâu, sau này có backend thì điền đường dẫn vào -->
+            <form action="">
+
+                <!-- ---------- Ô nhập Username ---------- -->
+                <!-- mb-3: margin-bottom, tạo khoảng cách với ô bên dưới -->
+                <div class="mb-3">
+                    <!-- for="username" nối với id="username": bấm vào chữ là con trỏ nhảy vào ô -->
+                    <label class="form-label" for="username">Username <span class="required">*</span></label>
+
+                    <!-- input-group: ghép icon và ô nhập thành 1 khối liền nhau -->
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <!-- required: bỏ trống thì không cho bấm LOGIN -->
+                        <input type="text" id="username" class="form-control" placeholder="Nhập username" required>
+                    </div>
+                </div>
+
+                <!-- ---------- Ô nhập Password ---------- -->
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password <span class="required">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <!-- type="password": chữ gõ vào sẽ hiện thành dấu chấm -->
+                        <input type="password" id="password" class="form-control" placeholder="********" required>
+                        <!-- Nút con mắt: bấm để xem mật khẩu.
+                             type="button" để bấm vào không bị gửi form đi.
+                             Phần xử lý nằm trong thẻ <script> ở cuối trang -->
+                        <button class="btn btn-eye" type="button" id="showPass">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ---------- Ghi nhớ tôi + Quên mật khẩu ---------- -->
+                <!-- justify-content-between: đẩy 2 phần tử ra 2 bên trái - phải -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="remember">
+                        <!-- fw-normal: chữ thường, không in đậm như các label khác -->
+                        <label class="form-check-label fw-normal" for="remember">Ghi nhớ tôi</label>
+                    </div>
+                    <a href="#" class="forgot">Quên mật khẩu?</a>
+                </div>
+
+                <!-- ---------- Nút đăng nhập ---------- -->
+                <!-- type="submit": bấm vào sẽ gửi form -->
+                <button type="submit" class="btn btn-login">
+                    <i class="bi bi-box-arrow-in-right"></i> LOGIN
+                </button>
+
+                <!-- Đường kẻ ngang ngăn cách -->
+                <div class="line"></div>
+
+                <!-- ---------- Chuyển sang trang đăng ký ---------- -->
+                <div class="change-register">
+                    Chưa có tài khoản? <a href="register.html">REGISTER</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ======================= FOOTER ======================= -->
+    <!-- Footer có 4 khối footer-box, CSS grid sẽ tự xếp thành 2 hàng x 2 cột -->
+    <footer class="footer">
+
+        <!-- ---------- Khối 1: Giới thiệu showroom ---------- -->
+        <div class="footer-box">
+            <!-- Chữ CAR nằm trong span để tô màu xanh riêng -->
+            <h2>
+                <i class="bi bi-car-front-fill"></i>
+                <span>CAR</span>WORLD
+            </h2>
+            <p>
+                Showroom xe hơi hàng đầu cung cấp các dòng xe sang,
+                xe phổ thông và xe điện chất lượng nhất thị trường.
+            </p>
+
+            <!-- Icon mạng xã hội, href="#" là chưa có link thật, sau này thay vào -->
+            <div class="social">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+
+        <!-- ---------- Khối 2: Liên kết nhanh ---------- -->
+        <div class="footer-box">
+            <h3>Liên Kết Nhanh</h3>
+            <!-- bi-chevron-right: icon mũi tên nhỏ > -->
+            <a href="home.html"><i class="bi bi-chevron-right"></i> Trang chủ</a>
+            <a href="models.html"><i class="bi bi-chevron-right"></i> Danh mục xe</a>
+            <a href="about.html"><i class="bi bi-chevron-right"></i> Giới thiệu</a>
+            <a href="garage.html"><i class="bi bi-chevron-right"></i> Garage của bạn</a>
+        </div>
+
+        <!-- ---------- Khối 3: Thông tin liên hệ ---------- -->
+        <div class="footer-box">
+            <h3>Thông Tin Liên Hệ</h3>
+            <p><i class="bi bi-geo-alt-fill"></i> 123 Nguyễn Văn Linh, Q.7, TP.HCM</p>
+            <p><i class="bi bi-telephone-fill"></i> Hotline: 1900 6789</p>
+            <p><i class="bi bi-envelope-fill"></i> contact@carworld.com</p>
+        </div>
+
+        <!-- ---------- Khối 4: Đăng ký nhận ưu đãi ---------- -->
+        <div class="footer-box">
+            <h3>Nhận Ưu Đãi</h3>
+            <p>Đăng ký để nhận thông tin ưu đãi và các mẫu xe mới nhất.</p>
+            <!-- Ô nhập email và nút gửi nằm sát nhau -->
+            <div class="email">
+                <input type="email" placeholder="Email của bạn">
+                <button><i class="bi bi-send-fill"></i></button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================= DÒNG BẢN QUYỀN ======================= -->
+    <div class="copyright">
+        <p>© 2026 CarWorld. Tất cả quyền được bảo lưu.</p>
+        <div>
+            <a href="#">Điều khoản dịch vụ</a>
+            <a href="#">Chính sách bảo mật</a>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS: bắt buộc phải có thì nút 3 gạch trên điện thoại mới mở được menu.
+         Đặt ở cuối body để trang hiện ra trước rồi mới tải JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== CHỨC NĂNG ẨN / HIỆN MẬT KHẨU =====
+
+        // Bước 1: tìm nút con mắt và ô mật khẩu theo id
+        var showBtn = document.getElementById("showPass");
+        var passInput = document.getElementById("password");
+
+        // Bước 2: viết việc cần làm khi người dùng bấm vào nút con mắt
+        showBtn.onclick = function () {
+
+            // Nếu ô đang ở dạng password (đang hiện dấu chấm)
+            if (passInput.type === "password") {
+                // -> đổi sang text để thấy chữ thật
+                passInput.type = "text";
+                // -> đổi icon thành con mắt có gạch chéo
+                showBtn.innerHTML = '<i class="bi bi-eye-slash"></i>';
+            }
+            // Ngược lại (đang hiện chữ thật)
+            else {
+                // -> đổi về password để ẩn lại
+                passInput.type = "password";
+                // -> đổi icon về con mắt bình thường
+                showBtn.innerHTML = '<i class="bi bi-eye"></i>';
+            }
+        };
+    </script>
+
+    <!-- File JS xử lý đăng nhập bằng localStorage (nằm trong thư mục js) -->
+    <script src="../js/common.js"></script>
+    <script src="../js/login.js"></script>
+</body>
+
+</html>

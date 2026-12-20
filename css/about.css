@@ -1,0 +1,67 @@
+/* =================================================================
+   FILE: about.css
+   CSS RIÊNG cho trang giới thiệu (about.html).
+   Menu, footer, tiêu đề trang nằm trong theme.css.
+   ================================================================= */
+
+
+/* ===== Khung nội dung: chữ bên trái, ảnh bên phải ===== */
+.container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* Cột chữ chiếm phần còn lại */
+.container1 {
+    flex: 1;
+}
+
+/* Div trống trong HTML, ẩn đi để không chiếm chỗ */
+.container2 {
+    display: none;
+}
+
+/* Tiêu đề "About CARWORLD": căn trái, có vạch xanh bên trái */
+.container1 h1.title {
+    text-align: left;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding-left: 14px;
+    border-left: 5px solid var(--blue);
+}
+
+/* Đoạn giới thiệu (HTML dùng thẻ h4): chữ thường, dễ đọc */
+.container1 h4 {
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: normal;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 16px;
+}
+
+/* Ảnh minh họa: bo góc lớn và có bóng xanh nhạt */
+.container > img {
+    width: 45%;
+    max-width: 520px;
+    flex-shrink: 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(30, 79, 216, 0.15);
+}
+
+
+/* ===== Điện thoại: chữ nằm trên, ảnh nằm dưới ===== */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .container > img {
+        width: 100%;
+    }
+}

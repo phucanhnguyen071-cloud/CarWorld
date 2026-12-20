@@ -1,0 +1,734 @@
+/* =================================================================
+   FILE: theme.css
+   GIAO DIỆN DÙNG CHUNG cho các trang: home, models, about, garage.
+   (login và register đã có kiểu riêng cùng tông màu này)
+
+   Gồm: màu sắc, menu, tiêu đề trang, nút, thẻ xe, footer.
+   Thứ tự nạp CSS trong mỗi trang:
+       bootstrap  ->  theme.css (file này)  ->  css riêng của trang
+   CSS nạp sau sẽ đè lên CSS nạp trước, nên css riêng của trang
+   chỉ cần viết phần khác biệt.
+   ================================================================= */
+
+
+/* ==========================================================
+   PHẦN 1: MÀU SẮC VÀ CÀI ĐẶT CHUNG
+   Muốn đổi màu cả web chỉ cần sửa ở đây
+   ========================================================== */
+:root {
+    --blue: #1e4fd8;          /* xanh dương chính */
+    --blue-dark: #163ba6;     /* xanh đậm hơn, dùng khi rê chuột */
+    --blue-soft: #eef3ff;     /* xanh rất nhạt, dùng làm nền nhấn */
+    --border: #dde3ec;        /* màu đường viền */
+    --text: #333;             /* màu chữ chính */
+    --muted: #666;            /* màu chữ phụ */
+    --bg: #f4f6f9;            /* màu nền cả trang */
+    --surface: #ffffff;       /* màu nền của thẻ, menu, footer */
+    --surface-2: #f4f6fa;     /* nền phụ (dòng kẻ sọc, ô chỉ đọc...) */
+}
+
+/* ==========================================================
+   CHẾ ĐỘ TỐI (đen - trắng)
+   theme.js gắn data-bs-theme="dark" vào thẻ <html> khi bấm nút mặt trăng.
+   Ở đây chỉ cần đổi lại các biến màu ở trên, phần còn lại tự đổi theo.
+   ========================================================== */
+:root[data-bs-theme="dark"] {
+    --blue: #5b8cff;          /* xanh sáng hơn để nổi trên nền đen */
+    --blue-dark: #7aa2ff;
+    --blue-soft: #1b2236;
+    --border: #2e2e33;
+    --text: #f2f2f2;
+    --muted: #a1a1aa;
+    --bg: #0a0a0b;
+    --surface: #151517;
+    --surface-2: #1f1f23;
+}
+
+/* Vài chỗ dùng màu riêng, đổi lại cho hợp nền đen */
+:root[data-bs-theme="dark"] .form-control,
+:root[data-bs-theme="dark"] .form-select {
+    background-color: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+:root[data-bs-theme="dark"] .form-control::placeholder {
+    color: var(--muted);
+}
+
+:root[data-bs-theme="dark"] .table {
+    --bs-table-color: var(--text);
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: var(--surface-2);
+    --bs-table-striped-color: var(--text);
+    --bs-table-hover-color: var(--text);
+    --bs-table-border-color: var(--border);
+}
+
+:root[data-bs-theme="dark"] .message.ok {
+    background-color: #12301f;
+    color: #7ee2a8;
+}
+
+:root[data-bs-theme="dark"] .message.error {
+    background-color: #3a1616;
+    color: #ff9c94;
+}
+
+:root[data-bs-theme="dark"] h1,
+:root[data-bs-theme="dark"] h2,
+:root[data-bs-theme="dark"] h3,
+:root[data-bs-theme="dark"] h4,
+:root[data-bs-theme="dark"] h5 {
+    color: var(--text);
+}
+
+:root[data-bs-theme="dark"] .text-dark,
+:root[data-bs-theme="dark"] .text-muted {
+    color: var(--text) !important;
+}
+
+:root[data-bs-theme="dark"] .text-muted {
+    color: var(--muted) !important;
+}
+
+/* Các khối Bootstrap đang dùng class bg-white (bảng Garage, mục "Tại sao chọn CarWorld")
+   phải đổi theo, nếu không sẽ còn trắng tinh trên nền đen */
+:root[data-bs-theme="dark"] .bg-white {
+    background-color: var(--surface) !important;
+}
+
+:root[data-bs-theme="dark"] .table > :not(caption) > * > * {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+:root[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: var(--surface-2);
+}
+
+/* Hàng tiêu đề xanh của bảng giữ nguyên màu xanh, chữ trắng */
+:root[data-bs-theme="dark"] .table .table-primary > * {
+    background-color: var(--blue);
+    color: white;
+}
+
+/* Nút đổi giao diện sáng / tối trên menu (theme.js tạo ra nút này) */
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1;
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+body {
+    background-color: var(--bg);                  /* nền gần như trắng */
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+
+    /* Xếp nội dung theo cột và cao tối thiểu bằng màn hình,
+       để footer luôn nằm sát đáy dù trang ngắn */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Dòng cuối của trang: footer tự đẩy xuống đáy */
+.footer {
+    margin-top: auto;
+}
+
+
+/* ==========================================================
+   PHẦN 2: NÚT BẤM
+   Ghi đè biến màu của Bootstrap để nút xanh cùng tông với web
+   ========================================================== */
+.btn-primary {
+    --bs-btn-bg: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue-dark);
+    --bs-btn-hover-border-color: var(--blue-dark);
+    --bs-btn-active-bg: var(--blue-dark);
+    --bs-btn-active-border-color: var(--blue-dark);
+    --bs-btn-focus-shadow-rgb: 30, 79, 216;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue);
+    --bs-btn-hover-border-color: var(--blue);
+    --bs-btn-active-bg: var(--blue-dark);
+    --bs-btn-active-border-color: var(--blue-dark);
+    --bs-btn-focus-shadow-rgb: 30, 79, 216;
+}
+
+.btn {
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+
+/* ==========================================================
+   PHẦN 3: THANH MENU
+   .site-header là khung bao ngoài menu, dính trên đầu khi cuộn trang
+   ========================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;                                 /* nổi lên trên nội dung */
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);     /* bóng rất nhẹ bên dưới */
+}
+
+.site-header .navbar {
+    min-height: 72px;
+    padding: 10px 30px;
+    background-color: transparent;
+    gap: 6px;
+}
+
+/* Icon xe nhỏ trước chữ CARWORLD */
+.site-header .navbar svg {
+    width: 30px;
+    height: 30px;
+    color: var(--blue);
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+/* Logo chữ CARWORLD */
+.site-header .navbar-brand {
+    font-weight: bold;
+    color: var(--blue);
+    letter-spacing: 1px;
+    margin-right: 24px;
+}
+
+.site-header .navbar-brand:hover {
+    color: var(--blue);
+}
+
+/* Các link: Home, Models, About... */
+.site-header .navbar-nav {
+    flex-direction: row;       /* luôn xếp ngang, màn hình nhỏ thì tự xuống dòng */
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.site-header .navbar .nav-link {
+    color: var(--muted);
+    font-size: 1rem !important;    /* thu nhỏ lại so với class fs-5 trong HTML */
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+/* Rê chuột: chữ xanh + nền xanh nhạt */
+.site-header .navbar .nav-link:hover {
+    color: var(--blue);
+    background-color: var(--blue-soft);
+}
+
+/* Trang đang mở (class "active") */
+.site-header .navbar .nav-link.active {
+    color: var(--blue);
+    font-weight: bold;
+    background-color: var(--blue-soft);
+}
+
+/* Ô tìm kiếm bo tròn */
+.site-header form {
+    display: flex;
+    gap: 8px;
+}
+
+.site-header .form-control {
+    min-width: 170px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.site-header .form-control:focus {
+    background-color: var(--surface);
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(30, 79, 216, 0.12);
+}
+
+.site-header .btn-outline-primary {
+    border-radius: 20px;
+    padding: 6px 18px;
+}
+
+/* Màn hình nhỏ: ô tìm kiếm xuống dòng và rộng hết chiều ngang */
+@media (max-width: 991.98px) {
+    .site-header .navbar {
+        padding: 10px 16px;
+    }
+
+    .site-header form {
+        width: 100%;
+        margin-top: 6px;
+    }
+
+    .site-header .form-control {
+        flex: 1;
+    }
+}
+
+
+/* ==========================================================
+   PHẦN 4: TIÊU ĐỀ TRANG (HOME, MODELS, ABOUT, Your Garage)
+   Là phần tử class "title" nằm trực tiếp trong body
+   ========================================================== */
+body > .title {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 26px 15px 22px;
+    margin: 0;
+    text-align: center;
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* Thanh xanh nhỏ dưới tiêu đề */
+body > .title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--blue);
+    margin: 12px auto 0;
+}
+
+/* Dòng mô tả nhỏ dưới tiêu đề (trang Garage) */
+body > .title .title-sub {
+    margin: 8px 0 0;
+    font-size: 1rem;
+    font-weight: normal;
+    letter-spacing: 0;
+    color: var(--muted);
+}
+
+/* Trang garage: chữ nằm trong thẻ h2 */
+body > .title h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+
+/* ==========================================================
+   PHẦN 5: THẺ XE (dùng cho home và models)
+   ========================================================== */
+.card-collection {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    transition: 0.2s;
+}
+
+/* Rê chuột: thẻ nổi lên một chút và có bóng xanh nhạt */
+.card-collection:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(30, 79, 216, 0.15);
+}
+
+/* Ảnh xe: tỉ lệ đều nhau, không bị méo */
+.card-collection img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Thẻ <br> sau ảnh tạo khoảng trống thừa nên ẩn đi */
+.card-collection br {
+    display: none;
+}
+
+.card-collection .name {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #111;
+    margin: 14px 0 4px;
+}
+
+.card-collection .money {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--blue);
+    margin: 0;
+}
+
+/* Dòng gạch dưới "____" trong HTML: ẩn chữ, vẽ thành đường kẻ mảnh */
+.card-collection h4 {
+    height: 1px;
+    margin: 14px 0;
+    background-color: var(--border);
+    font-size: 0;
+    overflow: hidden;
+}
+
+/* Mỗi dòng thông số (km, hộp số, nhiên liệu): icon xanh + chữ */
+.card-collection > div:not(.d) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    color: var(--muted);
+}
+
+.card-collection svg {
+    width: 22px;
+    height: 22px;
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+.card-collection span {
+    font-size: 15px;
+}
+
+/* Icon thông số xe (km, hộp số, nhiên liệu) dạng Bootstrap Icons */
+.card-collection i.bi {
+    width: 22px;
+    font-size: 20px;
+    line-height: 1;
+    text-align: center;
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+/* Hai nút Product details / Save to Garage nằm ngang, rộng bằng nhau */
+.card-collection .d {
+    display: flex;
+    gap: 10px;
+}
+
+.card-collection .d .btn {
+    flex: 1;
+    border-radius: 8px;
+    padding: 9px 6px;
+    font-size: 14px;
+}
+
+/* Nút đầu: viền xanh, nền trắng */
+.card-collection .d .btn:first-child {
+    background-color: var(--surface);
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+.card-collection .d .btn:first-child:hover {
+    background-color: var(--blue-soft);
+}
+
+/* Nút sau: nền xanh đặc */
+.card-collection .d .btn:last-child {
+    background-color: var(--blue);
+    border: 1px solid var(--blue);
+    color: white;
+}
+
+.card-collection .d .btn:last-child:hover {
+    background-color: var(--blue-dark);
+    border-color: var(--blue-dark);
+}
+
+
+/* Nút Save to Garage khi xe ĐÃ được lưu (chữ "Saved"): nền xanh nhạt */
+.card-collection .d .btn.saved,
+.btn.saved {
+    background-color: var(--blue-soft);
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+.card-collection .d .btn.saved:hover,
+.btn.saved:hover {
+    background-color: #dfe8ff;
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+
+/* ==========================================================
+   PHẦN 5B: THÔNG BÁO NHỎ Ở GÓC MÀN HÌNH + CỬA SỔ CHI TIẾT XE
+   (do common.js tạo ra)
+   ========================================================== */
+.cw-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: calc(100% - 40px);
+    padding: 12px 18px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.cw-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.cw-toast a {
+    color: var(--blue);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Cửa sổ chi tiết xe */
+.modal-title {
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.car-detail-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.car-detail-price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.car-specs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+}
+
+.car-specs li {
+    margin: 8px 0;
+    color: var(--muted);
+}
+
+.car-specs i {
+    color: var(--blue);
+    margin-right: 8px;
+}
+
+
+/* ==========================================================
+   PHẦN 6: CHÂN TRANG (FOOTER) NỀN TRẮNG
+   ========================================================== */
+.footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;     /* 2 cột bằng nhau */
+    gap: 30px 60px;
+    padding: 45px 11%;
+}
+
+.footer-box h2 {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0 0 15px;
+}
+
+.footer-box h2 i,
+.footer-box h2 span {
+    color: var(--blue);
+}
+
+/* Tiêu đề từng cột có gạch chân xanh */
+.footer-box h3 {
+    display: inline-block;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0 0 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue);
+}
+
+.footer-box p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Link trong footer: mỗi link 1 dòng, có mũi tên xanh phía trước */
+.footer-box a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 16px;
+    margin: 8px 0;
+    transition: 0.2s;
+}
+
+.footer-box a::before {
+    content: "\203A";            /* ký tự mũi tên › */
+    color: var(--blue);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.footer-box a:hover {
+    color: var(--blue);
+    padding-left: 4px;
+}
+
+/* Icon trước địa chỉ, điện thoại, email */
+.footer-box p i {
+    color: var(--blue);
+    margin-right: 10px;
+}
+
+/* Icon mạng xã hội: mỗi icon nằm trong 1 ô vuông bo góc */
+.social {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.social i {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--blue);
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Rê chuột: ô đổi nền xanh, icon thành trắng */
+.social i:hover {
+    background-color: var(--blue);
+    color: white;
+}
+
+/* Ô nhập email nhận ưu đãi */
+.email {
+    display: flex;
+    margin-top: 15px;
+}
+
+.email input {
+    background-color: var(--surface-2);
+    color: var(--text);
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    outline: none;
+    min-width: 0;
+}
+
+.email input:focus {
+    border-color: var(--blue);
+}
+
+.email button {
+    width: 55px;
+    border: none;
+    background-color: var(--blue);
+    color: white;
+    border-radius: 0 6px 6px 0;
+}
+
+.email button:hover {
+    background-color: var(--blue-dark);
+}
+
+/* Dòng bản quyền cuối trang */
+.copyright {
+    background-color: var(--surface-2);
+    color: #888;
+    border-top: 1px solid var(--border);
+    padding: 15px 11%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.copyright p {
+    margin: 0;
+}
+
+.copyright a {
+    color: #888;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.copyright a:hover {
+    color: var(--blue);
+}
+
+
+/* ==========================================================
+   PHẦN 7: ĐIỆN THOẠI (màn hình dưới 768px)
+   ========================================================== */
+@media (max-width: 768px) {
+
+    body > .title,
+    body > .title h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Footer chuyển từ 2 cột thành 1 cột */
+    .footer {
+        grid-template-columns: 1fr;
+        padding: 35px 20px;
+    }
+
+    /* Dòng bản quyền xếp dọc, căn giữa */
+    .copyright {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        padding: 15px 20px;
+    }
+
+    .copyright a {
+        margin: 0 10px;
+    }
+}

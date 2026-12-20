@@ -1,0 +1,161 @@
+/* =================================================================
+   FILE: homestyle.css
+   CSS RIÊNG cho trang chủ (home.html).
+   Menu, footer, thẻ xe, nút bấm nằm trong theme.css.
+   ================================================================= */
+
+
+/* ===== Khung chứa banner + bộ sưu tập (khung container nằm trực tiếp trong body) ===== */
+body > .container {
+    margin-top: 30px;
+}
+
+/* Banner lớn: bo góc và có bóng xanh nhạt */
+body > .container > .mb-3 img {
+    display: block;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(30, 79, 216, 0.15);
+}
+
+/* ===== BỘ SƯU TẬP: tiêu đề + các nút chọn nhóm xe ===== */
+.collection {
+    margin-top: 44px;
+}
+
+.collection-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+/* Dòng chữ nhỏ phía trên tiêu đề */
+.collection-label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.collection-head h2 {
+    margin: 4px 0 6px;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.collection-head p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* Hàng nút chọn nhóm: dạng viên thuốc bo tròn */
+.collection-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.collection-tabs button {
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.collection-tabs button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.collection-tabs button.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+}
+
+/* Nút "Xem tất cả xe" nằm giữa, dưới lưới xe */
+.collection-more {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.collection-more .btn {
+    padding: 10px 32px;
+    border-radius: 999px;
+}
+
+
+/* ===== Lưới thẻ xe: 3 cột trên máy tính ===== */
+.container-collection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Màn hình vừa: 2 cột */
+@media (max-width: 992px) {
+    .container-collection {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Điện thoại: 1 cột */
+@media (max-width: 600px) {
+    .container-collection {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Phần "Tại Sao Nên Chọn CarWorld?" ===== */
+section.bg-white {
+    margin-top: 50px;
+    border-top: 1px solid var(--border);
+}
+
+/* Dòng chữ nhỏ "Ưu điểm vượt trội" đổi sang xanh dương (HTML đang dùng text-danger = đỏ) */
+section .text-uppercase.text-danger {
+    color: var(--blue) !important;
+    letter-spacing: 2px;
+}
+
+section h2.fw-bold {
+    margin-top: 6px;
+}
+
+/* Mỗi ưu điểm là 1 thẻ trắng bo góc */
+section .row > div > .p-3 {
+    height: 100%;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 22px !important;
+    transition: 0.2s;
+}
+
+section .row > div > .p-3:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(30, 79, 216, 0.15);
+}
+
+/* Vòng tròn chứa icon: nền xanh nhạt, icon xanh đậm */
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background-color: var(--blue-soft);
+    color: var(--blue);
+    font-size: 1.7rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
